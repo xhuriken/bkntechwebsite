@@ -13,7 +13,7 @@ Donner aux artisans contactés par e-mail une page courte et claire, facile à t
 - `src/components/ContactForm.jsx` : option `simple` (sans terminal, modèles ni sujet) ; affichage inchangé ailleurs.
 - `Home.jsx`, `Footer.jsx` : accès à la page. Pas d’onglet dans le menu ni de bloc dans le portfolio (demande de Baken : éviter les doublons). `App.jsx`, `seo.js`, `sitemap.xml`, `check-seo.mjs` : route, prérendu et contrôle.
 - `PolitiqueConfidentialite.jsx`, `fr.json`, `en.json` : section 8 sur la prospection professionnelle.
-- `api/posts.json` : « Plateforma » devient « Plateforme » dans le titre de DKP, et quatre captures neuves (`public/portfolio/dkp/`) à la place des anciennes.
+- `api/posts.json` : « Plateforma » devient « Plateforme » dans le titre de DKP, et quatre captures neuves (`public/portfolio/dkp/`) à la place des anciennes ; fiche KinDrive ajoutée dans « Sites web » (`public/portfolio/kindrive/`).
 
 ### Justification Technique
 - Les captures sont dans `public/portfolio/clients/`, car le déploiement exclut `public/uploads/`.

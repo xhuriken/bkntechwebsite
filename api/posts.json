@@ -1,5 +1,54 @@
 [
   {
+    "id": "1798261200000",
+    "category": "website",
+    "type": "Site vitrine",
+    "date": "2026-12-26",
+    "mediaType": "image",
+    "mediaUrl": "/portfolio/kindrive/accueil.webp",
+    "gallery": [],
+    "slots": [
+      {
+        "type": "image",
+        "url": "/portfolio/kindrive/accueil.webp"
+      },
+      {
+        "type": "image",
+        "url": "/portfolio/kindrive/etapes.webp"
+      },
+      {
+        "type": "image",
+        "url": "/portfolio/kindrive/formations.webp"
+      },
+      {
+        "type": "image",
+        "url": "/portfolio/kindrive/questions.webp"
+      }
+    ],
+    "title": {
+      "fr": "KinDrive : le site d’une auto-école à Montmorency (kindrive.fr)",
+      "en": "KinDrive: website for a driving school in Montmorency (kindrive.fr)"
+    },
+    "description": {
+      "fr": "Site de l’auto-école KinDrive : les formations, les tarifs, les réponses aux questions et une inscription à commencer en ligne.",
+      "en": "Website for the KinDrive driving school: courses, prices, answers to common questions and a sign-up you can start online."
+    },
+    "content": {
+      "fr": "Conception et développement du site de KinDrive (https://kindrive.fr), auto-école à Montmorency. L’élève compare les formules (boîte manuelle, boîte automatique, conduite accompagnée), choisit son nombre de leçons et voit le total avant de commencer son inscription. Le téléphone, l’itinéraire et WhatsApp sont accessibles en un clic, sur ordinateur comme sur téléphone. Le site reprend l’univers de l’auto-école : son violet, ses titres écrits à la main et ses propres photos.",
+      "en": "Design and development of the KinDrive website (https://kindrive.fr), a driving school in Montmorency. Learners compare the packages (manual, automatic, accompanied driving), choose their number of lessons and see the total before starting their sign-up. Phone, directions and WhatsApp are one click away, on desktop and on mobile. The site carries the school’s own look: its purple, hand-written headings and its own photos."
+    },
+    "tags": [
+      "React & Tailwind",
+      "TypeScript",
+      "https://kindrive.fr",
+      "Auto-école"
+    ],
+    "extra": {
+      "externalUrl": "https://kindrive.fr"
+    },
+    "commentsCount": 0
+  },
+  {
     "id": "1787910106369",
     "category": "software",
     "type": "Logiciel SaaS & MCP",
