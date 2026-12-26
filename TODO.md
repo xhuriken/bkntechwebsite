@@ -4,7 +4,7 @@
 
 - [x] Page `/artisans`, accès depuis l'accueil, exemples DKP et KinDrive, section prospection de la politique de confidentialité.
 - [ ] Obtenir l'accord de Baken, publier, puis contrôler la page et le formulaire en ligne.
-- [ ] Corriger le titre « Plateforma » de DKP en ligne (données de production, hors déploiement).
+- [ ] Après publication, corriger le titre « Plateforma » et mettre les nouvelles images de DKP en ligne (données de production, hors déploiement).
 - [ ] Supprimer les données de prospection après 3 ans, comme annoncé dans la politique de confidentialité.
 
 ## SEO et visibilité dans les moteurs / IA — 2026-10-24

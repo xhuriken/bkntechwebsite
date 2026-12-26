@@ -8,7 +8,6 @@ import VacuumParticles from '../components/VacuumParticles';
 import { useImageLightbox } from '../context/ImageLightboxContext';
 import { useAdmin } from '../context/AdminContext';
 import ProjectCard from '../components/ProjectCard';
-import ClientExamples from '../components/ClientExamples';
 import EmptyCategoryState from '../components/EmptyCategoryState';
 import { useSiteContent } from '../context/SiteContentContext';
 import { DISCORD_URL } from '../utils/socialLinks';
@@ -279,9 +278,6 @@ export default function Portfolio() {
         </div>
 
       </div>
-
-      {/* Sites de clients d'abord, avant le jeu vidéo */}
-      <div className="mb-16 md:mb-20"><ClientExamples title={t('portfolio.clients_title')} /></div>
 
       {loading ? (
         <div className="flex flex-col items-center justify-center min-h-[40vh] text-on-surface-variant/80 font-sans font-medium text-sm">

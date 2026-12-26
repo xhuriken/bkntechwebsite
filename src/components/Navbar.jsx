@@ -40,7 +40,6 @@ export default function Navbar() {
 
   const siteLinks = [
     { name: t('nav.home'), path: '/' },
-    { name: t('nav.artisans'), path: '/artisans' },
     { name: t('nav.services'), path: '/services' },
     { name: t('nav.contact'), path: '/contact' },
     { name: t('nav.portfolio'), path: '/portfolio' },
@@ -85,9 +84,9 @@ export default function Navbar() {
       </Link>
 
       {/* Desktop Links (Hidden on mobile) */}
-      <div className="hidden xl:flex items-center gap-5 min-[1400px]:gap-8">
+      <div className="hidden xl:flex items-center gap-6 lg:gap-8">
         {/* Main Agency Links: Accueil, Contact, Portfolio */}
-        <div className="flex items-center gap-5 min-[1400px]:gap-8">
+        <div className="flex items-center gap-6 lg:gap-8">
           {siteLinks.map((link) => {
             const isActive = link.isAnchor
               ? (location.pathname === '/' && location.hash === `#${link.targetId}`)

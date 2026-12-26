@@ -9,15 +9,15 @@ Donner aux artisans contactés par e-mail une page courte et claire, facile à t
 
 ### Modifications
 - `src/pages/Artisans.jsx`, `src/content/artisans.js` : page `/artisans` (FR/EN), téléphone cliquable, quatre besoins, trois étapes, formulaire.
-- `src/components/ClientExamples.jsx`, `src/content/clientExamples.js`, `public/portfolio/clients/` : DKP et KinDrive avec de vraies captures, aussi en tête du portfolio avant le jeu.
+- `src/components/ClientExamples.jsx`, `src/content/clientExamples.js`, `public/portfolio/clients/` : DKP et KinDrive avec de vraies captures, sur `/artisans` seulement.
 - `src/components/ContactForm.jsx` : option `simple` (sans terminal, modèles ni sujet) ; affichage inchangé ailleurs.
-- `Home.jsx`, `Navbar.jsx`, `Footer.jsx` : accès à la page. `App.jsx`, `seo.js`, `sitemap.xml`, `check-seo.mjs` : route, prérendu et contrôle.
+- `Home.jsx`, `Footer.jsx` : accès à la page. Pas d’onglet dans le menu ni de bloc dans le portfolio (demande de Baken : éviter les doublons). `App.jsx`, `seo.js`, `sitemap.xml`, `check-seo.mjs` : route, prérendu et contrôle.
 - `PolitiqueConfidentialite.jsx`, `fr.json`, `en.json` : section 8 sur la prospection professionnelle.
-- `api/posts.json` : « Plateforma » devient « Plateforme » dans le titre de DKP.
+- `api/posts.json` : « Plateforma » devient « Plateforme » dans le titre de DKP, et quatre captures neuves (`public/portfolio/dkp/`) à la place des anciennes.
 
 ### Justification Technique
 - Les captures sont dans `public/portfolio/clients/`, car le déploiement exclut `public/uploads/`.
-- `api/posts.json` est aussi exclu du déploiement : le titre de DKP reste à corriger en ligne, dans l'administration du portfolio.
+- `api/posts.json` est aussi exclu du déploiement : le titre et les images de DKP restent à changer en ligne, dans l'administration du portfolio.
 - Vérifié : lint, tests API, build de production, `check:seo`, parcours au clavier, envoi du formulaire simulé, captures ordinateur et téléphone debout et couché.
 
 ## [2026-10-24] Intégration sur main et préparation du déploiement SEO

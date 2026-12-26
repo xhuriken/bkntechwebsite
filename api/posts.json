@@ -102,43 +102,36 @@
     "importance": "major",
     "date": "2026-07-29",
     "mediaType": "image",
-    "mediaUrl": "/uploads/dkp95_hero.webp",
+    "mediaUrl": "/portfolio/dkp/accueil.webp",
     "gallery": [
-      "/uploads/dkp95_services.webp",
-      "/uploads/dkp95_contact.webp",
-      "/uploads/dkp95_chantier1.webp",
-      "/uploads/dkp95_chantier2.webp"
+      "/portfolio/dkp/realisations.webp",
+      "/portfolio/dkp/services.webp",
+      "/portfolio/dkp/devis.webp"
     ],
     "slots": [
       {
         "id": "slot-1",
         "type": "image",
-        "sourceType": "local",
-        "url": "/uploads/dkp95_hero.webp"
+        "sourceType": "url",
+        "url": "/portfolio/dkp/accueil.webp"
       },
       {
         "id": "slot-2",
         "type": "image",
-        "sourceType": "local",
-        "url": "/uploads/dkp95_services.webp"
+        "sourceType": "url",
+        "url": "/portfolio/dkp/realisations.webp"
       },
       {
         "id": "slot-3",
         "type": "image",
-        "sourceType": "local",
-        "url": "/uploads/dkp95_contact.webp"
+        "sourceType": "url",
+        "url": "/portfolio/dkp/services.webp"
       },
       {
         "id": "slot-4",
         "type": "image",
-        "sourceType": "local",
-        "url": "/uploads/dkp95_chantier1.webp"
-      },
-      {
-        "id": "slot-5",
-        "type": "image",
-        "sourceType": "local",
-        "url": "/uploads/dkp95_chantier2.webp"
+        "sourceType": "url",
+        "url": "/portfolio/dkp/devis.webp"
       }
     ],
     "title": {
