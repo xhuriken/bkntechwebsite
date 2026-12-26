@@ -179,6 +179,19 @@ export default function PolitiqueConfidentialite() {
             <p className="mt-2 text-xs text-on-surface/80">{t('legal.privacy.sec7_purpose')}</p>
           </div>
         </motion.section>
+
+        {/* Section 8 : prospection professionnelle par e-mail */}
+        <motion.section id="prospection" variants={itemVariants} className="flex flex-col gap-3 md:col-span-2 border-t border-white/5 pt-6">
+          <h2 className="font-sans font-bold text-sm uppercase tracking-wider text-primary">{t('legal.privacy.sec8_title')}</h2>
+          <div className="text-sm font-normal text-on-surface leading-relaxed">
+            {t('legal.privacy.sec8_body')}
+            <dl className="mt-4 space-y-3">
+              {t('legal.privacy.sec8_items', { returnObjects: true }).map(([term, detail]) => (
+                <div key={term}><dt className="font-semibold">{term}</dt><dd className="text-on-surface/90">{detail}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </motion.section>
       </div>
     </motion.div>
   );

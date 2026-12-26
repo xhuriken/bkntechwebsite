@@ -80,6 +80,11 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link to="/artisans" className="hover:text-primary hover:translate-x-1.5 transition-all duration-150 flex items-center gap-1">
+                      {t('nav.artisans')}
+                    </Link>
+                  </li>
+                  <li>
                     <Link to="/portfolio" className="hover:text-primary hover:translate-x-1.5 transition-all duration-150 flex items-center gap-1">
                       {t('nav.portfolio')}
                     </Link>

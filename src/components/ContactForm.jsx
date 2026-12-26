@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import InputField from './InputField';
 import Button from './Button';
@@ -131,18 +132,19 @@ function TerminalList() {
   );
 }
 
-export default function ContactForm() {
+/** `simple` (textes de /artisans) : version courte, sans terminal, sans modèles de message ni champ « sujet ». */
+export default function ContactForm({ simple = null }) {
   const { t } = useTranslation();
 
   // Public business details must also work before JavaScript loads.
   const emailText = 'contact@bkntech.fr';
-  const phoneText = '+33 6 61 20 14 18';
+  const phoneText = simple ? '06 61 20 14 18' : '+33 6 61 20 14 18';
 
   // Form states
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: '',
+    subject: simple?.subject || '',
     message: '',
     bkn_website_bot_trap: '' // Honeypot field
   });
@@ -232,7 +234,7 @@ export default function ContactForm() {
         setFormData({
           name: '',
           email: '',
-          subject: '',
+          subject: simple?.subject || '',
           message: '',
           bkn_website_bot_trap: ''
         });
@@ -250,7 +252,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="w-full pt-6 pb-20 px-6 md:px-12 max-w-7xl mx-auto z-10 relative">
+    <section id="contact" className={`w-full pt-6 pb-20 px-6 mx-auto z-10 relative ${simple ? 'max-w-6xl' : 'md:px-12 max-w-7xl'}`}>
       <noscript>
         <p className="my-6 text-on-surface-variant">Pour nous contacter sans JavaScript, écrivez à <a href="mailto:contact@bkntech.fr" className="text-primary underline">contact@bkntech.fr</a> ou appelez le <a href="tel:+33661201418" className="text-primary underline">+33 6 61 20 14 18</a>.</p>
         <style>{'form[data-contact-form] { display: none; }'}</style>
@@ -261,20 +263,20 @@ export default function ContactForm() {
         <div className="lg:col-span-5 flex flex-col justify-between h-full">
           <div>
             {/* Custom Decorative Line Tag */}
-            <div className="flex items-center gap-3 mb-2">
+            {!simple && <div className="flex items-center gap-3 mb-2">
               <div className="h-[2px] w-8 bg-gradient-to-r from-primary to-transparent rounded-full" />
               <span className="font-sans font-bold text-[10px] uppercase tracking-wider text-primary/85">
                 Contact
               </span>
-            </div>
+            </div>}
 
-            <h2 className="font-sans font-extrabold text-3xl md:text-5xl uppercase tracking-tight mt-4 mb-6">
+            {simple ? <h2 className="font-display font-bold text-2xl md:text-3xl text-on-surface mb-6">{simple.contactTitle}</h2> : <h2 className="font-sans font-extrabold text-3xl md:text-5xl uppercase tracking-tight mt-4 mb-6">
               {t('contact.title_part1')} <br />
               <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">{t('contact.title_part2')}</span>
-            </h2>
+            </h2>}
 
-            <p className="text-on-surface text-sm font-normal leading-relaxed max-w-sm mb-6">
-              {t('contact.description')}
+            <p className={`text-on-surface font-normal leading-relaxed max-w-sm mb-6 ${simple ? 'text-base' : 'text-sm'}`}>
+              {simple?.contactBody || t('contact.description')}
             </p>
 
             {/* Obfuscated Contact Information Pins with Hover Actions */}
@@ -298,7 +300,7 @@ export default function ContactForm() {
 
               {/* Téléphone Pin */}
               <motion.a
-                href={`tel:${phoneText.replace(/\s/g, '')}`}
+                href="tel:+33661201418"
                 whileHover={{ x: 6 }}
                 className="flex items-center gap-4 p-3 rounded-2xl bg-transparent border border-transparent hover:bg-white/[0.02] hover:border-white/5 transition-all duration-300 group cursor-pointer w-full"
               >
@@ -336,13 +338,13 @@ export default function ContactForm() {
             </div>
 
             {/* Interactive Terminal List Component */}
-            <div className="p-4 rounded-2xl bg-black/40 border border-white/5 shadow-inner">
+            {!simple && <div className="p-4 rounded-2xl bg-black/40 border border-white/5 shadow-inner">
               <TerminalList />
-            </div>
+            </div>}
           </div>
 
           {/* Minimal Aesthetic Separator */}
-          <div className="mt-8 border-t border-white/10" />
+          {!simple && <div className="mt-8 border-t border-white/10" />}
         </div>
 
         {/* Form Column (Right) */}
@@ -367,7 +369,7 @@ export default function ContactForm() {
 
           <div className="relative z-10 flex flex-col h-full w-full">
             {/* Centered SSOT Template Tab Navigation matching Admin category tabs */}
-            <div className="flex justify-center border-b border-white/5 pb-3 mb-3.5 w-full">
+            {!simple && <div className="flex justify-center border-b border-white/5 pb-3 mb-3.5 w-full">
               <div className="flex items-center gap-6 overflow-x-auto scrollbar-none justify-center">
                 {['none', 'web', 'gaming', 'quick'].map((key) => {
                   const isActive = activeTemplate === key;
@@ -395,7 +397,7 @@ export default function ContactForm() {
                   );
                 })}
               </div>
-            </div>
+            </div>}
 
             {/* Honeypot Spam Trap (Hidden) */}
             <input
@@ -486,14 +488,14 @@ export default function ContactForm() {
                       required
                     />
 
-                    <InputField
+                    {!simple && <InputField
                       label={t('contact.fields.subject')}
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
                       error={errors.subject}
                       required
-                    />
+                    />}
 
                     <InputField
                       label={t('contact.fields.message')}
@@ -502,6 +504,7 @@ export default function ContactForm() {
                       value={formData.message}
                       onChange={handleChange}
                       error={errors.message}
+                      placeholder={simple?.placeholder}
                       rows={5}
                       required
                     />
@@ -534,6 +537,11 @@ export default function ContactForm() {
                       {t('contact.send_btn')}
                     </Button>
                   </div>
+                  {simple && (
+                    <p className="text-sm text-on-surface-variant text-center mt-5">
+                      {simple.privacy} <Link to="/politique-de-confidentialite" className="text-primary underline underline-offset-4">{simple.privacyLink}</Link>
+                    </p>
+                  )}
                 </motion.form>
               )}
             </AnimatePresence>

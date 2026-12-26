@@ -3,13 +3,17 @@ import { services, servicePath } from './content/services';
 export const SITE_URL = 'https://bkntech.fr';
 export const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 export const publicPaths = [
-  '/', '/services', ...services.map(servicePath), '/contact', '/portfolio',
+  '/', '/artisans', '/services', ...services.map(servicePath), '/contact', '/portfolio',
   ...['software', 'website', 'mobile', 'ai-agent', 'gaming'].map(category => `/portfolio/section/${category}`),
   '/mentions-legales', '/politique-de-confidentialite',
 ];
 export const redirectPaths = { '/game': '/portfolio/section/gaming', '/devlog': '/portfolio/section/gaming', '/dkp': 'https://dkp95.fr', '/dkp95': 'https://dkp95.fr', '/dkprenovation': 'https://dkp95.fr' };
 
 const pageCopy = {
+  '/artisans': [
+    ['Site internet pour artisans et petites entreprises | BKN Tech', 'Création, refonte ou réparation de votre site internet, demande de devis et réservation en ligne. Exemples de clients et contact direct : 06 61 20 14 18.'],
+    ['Websites for tradespeople and small businesses | BKN Tech', 'We build, redo or repair your website and add online quote requests or bookings. Client examples and direct contact: +33 6 61 20 14 18.'],
+  ],
   '/': [
     ['BKN Tech | Sites web, applications et intelligence artificielle', 'Studio de développement à Paris : sites web sur mesure, applications mobiles et solutions IA. Découvrez nos réalisations et contactez BKN Tech pour votre projet.'],
     ['BKN Tech | Websites, mobile applications and AI development', 'Paris development studio for custom websites, mobile apps and AI solutions. Explore our work and contact BKN Tech about your project.'],

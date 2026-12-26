@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Button from '../components/Button';
 import ContactForm from '../components/ContactForm';
@@ -216,6 +217,15 @@ export default function Home() {
         >
           {t('hero.description')}
         </motion.p>
+
+        {/* Accès direct pour les artisans et petites entreprises */}
+        <Link
+          to="/artisans"
+          className="w-full max-w-3xl mb-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 rounded-2xl border border-secondary/40 bg-surface-container-low px-6 py-5 text-center sm:text-left hover:border-secondary transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary group/artisans"
+        >
+          <span className="font-display font-bold text-lg sm:text-xl text-on-surface">{t('hero.artisans_question')}</span>
+          <span className="text-secondary font-semibold underline underline-offset-4 group-hover/artisans:text-white transition-colors">{t('hero.artisans_link')}</span>
+        </Link>
 
         {/* Hero Actions */}
         <motion.div 

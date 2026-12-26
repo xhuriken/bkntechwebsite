@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Home",
+    "artisans": "Trades",
     "services": "Services",
     "portfolio": "Portfolio",
     "game": "Unity Game",
@@ -9,6 +10,8 @@
     "cta": "Get Started !"
   },
   "hero": {
+    "artisans_question": "Tradesperson or small business?",
+    "artisans_link": "See what we can do for you",
     "title_part1": "Websites, apps & AI.",
     "title_part2": "Custom development.",
     "description": "BKN Tech builds custom websites, mobile applications and AI solutions. Based in Paris, we help scope and develop your project and create our own cooperative video game: Vacuum Protocol.",
@@ -81,6 +84,7 @@
     "subtitle": "Custom B2B services."
   },
   "portfolio": {
+    "clients_title": "Our clients’ websites",
     "title": "Portfolio",
     "subtitle": "Discover our achievements and innovation projects.",
     "explore": "Explore section",
@@ -290,12 +294,12 @@
     "privacy": {
       "title_part1": "Privacy",
       "title_part2": "Policy",
-      "subtitle": "Personal data protection & GDPR compliance — Last updated: July 28, 2026",
+      "subtitle": "Personal data protection & GDPR compliance — Last updated: December 26, 2026",
       "sec1_title": "1. Data Controller",
       "sec1_body": "The person responsible for processing the personal data collected on this site is:",
       "sec1_contact": "For any question relating to the protection of your data, you can contact us by email:",
       "sec2_title": "2. Collected Data & Purposes",
-      "sec2_body": "We only collect data sent voluntarily via our contact form:",
+      "sec2_body": "On this site, we collect the data you choose to send with our contact form. Promotional offers (section 7) and business prospecting (section 8) are described separately. Contact form:",
       "sec2_li1": "Identity: First name, Last name",
       "sec2_li2": "Contact: Email address, Phone",
       "sec2_li3": "Request content: Subject and Message",
@@ -305,7 +309,7 @@
       "sec3_li1": "Information requests: 3 years maximum from the last contact from you.",
       "sec3_li2": "Business relationships: For the duration of the contractual relationship, then 5 to 10 years according to legal accounting and tax obligations.",
       "sec4_title": "4. Recipients & Hosting",
-      "sec4_body": "Your data is strictly intended for Bkn Tech team members. No resale or transfer to third parties.",
+      "sec4_body": "Your data is strictly intended for Bkn Tech team members. No resale or transfer to third parties. The technical providers used for business prospecting are listed in section 8.",
       "sec4_sub": "Our hosting and email routing infrastructures are operated by OVHcloud SAS on secure servers located exclusively in France / European Union.",
       "sec5_title": "5. Cookies & Storage Technologies",
       "sec5_body": "This site does not use any advertising targeting cookies or third-party trackers for behavioral analysis purposes (e.g. Google Analytics, Facebook Pixel). We only use technical local storage strictly necessary for the operation of the interface (e.g. remembering your preferred language FR/EN via i18nextLng). In accordance with CNIL guidelines, these technical elements are exempt from prior consent.",
@@ -321,6 +325,17 @@
       "sec6_card4_desc": "Receive your data in a structured and readable format.",
       "sec6_footer1": "To exercise any of these rights, contact us by email at:",
       "sec6_footer2": "If you feel after contacting us that your rights are not respected, you can submit a complaint to the CNIL (Commission Nationale de l'Informatique et des Libertés) on their website",
+      "sec8_title": "8. Business Prospecting by Email",
+      "sec8_body": "We write to businesses to offer a service related to their activity: building, redoing or repairing their website, or providing a small online tool. Did you receive a message from us? Here is what we know about you and how to stop us.",
+      "sec8_items": [
+        ["Data used","Business name, trade, town, département, SIREN number, website address, published business email address, what we observed about your online presence, our messages and your replies."],
+        ["Source","Public pages: the business’s own website, or the page of a directory, town hall or trade fair that presents it. Our first message names the website where your address is published. We do not buy any contact lists."],
+        ["Legal basis","Our legitimate interest in presenting our services to professionals (Article 6.1.f GDPR)."],
+        ["Refusing our messages","Reply “non merci” (no thank you) to the message you received or write to contact@bkntech.fr. It is free, you do not have to give a reason, and we will not write to you again."],
+        ["Retention","Three years at most from collection or from your last contact. If you refuse our messages, we only keep what is needed to stop writing to you, for at least three years from your refusal."],
+        ["Recipients","The BKN Tech team and its technical providers: OVHcloud (hosting and email), Anthropic (the Claude artificial intelligence assistant, which helps read public pages and draft our messages) and Discord (internal alerts, including your replies). Anthropic and Discord are American companies: data may be processed outside the European Union."],
+        ["Your other rights","Access, rectification, erasure and restriction, as described in section 6, as well as a complaint to the CNIL."]
+      ],
       "sec7_title": "7. Offers and Promo Codes",
       "sec7_body": "Depending on the offer, we process: (a) if you claim a code through Google sign-in, your Google account identifier, your first and last name, your email address and the reservation date (we do not receive your password or any other account information); (b) if we send you a personal code, the email address we send it to; (c) when a code is used, the date of use and an internal reference (for example an invoice number). A code's public page never shows your email address.",
       "sec7_purpose": "Purpose & legal basis: assign and track promo codes, prevent duplicates and abuse (pre-contractual measures - Art. 6.1.b GDPR). Retention: up to 12 months after the offer ends. Codes sent by email leave from our usual mailbox: no email delivery provider is used. On claim-based offer pages only, Google's sign-in script is loaded: Google then receives your IP address, under its own privacy policy."

@@ -12,6 +12,7 @@ import GamingDevlog from './pages/GamingDevlog';
 import NotFound from './pages/NotFound';
 import { Services, Service } from './pages/Services';
 import Contact from './pages/Contact';
+import Artisans from './pages/Artisans';
 import Seo from './components/Seo';
 import { SiteContentContext } from './context/SiteContentContext';
 import { AnimatePresence } from 'framer-motion';
@@ -88,6 +89,7 @@ function App({ RouterComponent = Router, routerProps = {}, initialContent = {} }
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/:slug" element={<Service />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/artisans" element={<Artisans />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/portfolio/section/gaming" element={<GamingDevlog />} />
                 {['software', 'website', 'mobile', 'ai-agent'].map(category => <Route key={category} path={`/portfolio/section/${category}`} element={<PortfolioSection key={category} category={category} />} />)}

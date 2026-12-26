@@ -39,6 +39,7 @@ for (const pathname of publicPaths) {
     assert(data['@graph'].some(item => item['@type'] === 'Service'));
     assert(body.includes('tel:+33661201418'));
   }
+  if (pathname === '/artisans') assert(body.includes('tel:+33661201418') && body.includes('https://kindrive.fr/'));
   const snapshot = JSON.parse(html.match(/<script id="site-content" type="application\/json">(.*?)<\/script>/s)[1]);
   assert(Object.keys(snapshot.settings).every(key => ['featuredBannerUrl', 'devlogBannerUrl'].includes(key)), `${pathname}: unexpected settings exposed`);
   // Check public internal document links resolve to generated pages, including fragments.

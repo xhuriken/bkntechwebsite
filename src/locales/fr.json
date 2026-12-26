@@ -1,6 +1,7 @@
 {
   "nav": {
     "home": "Accueil",
+    "artisans": "Artisans",
     "services": "Services",
     "portfolio": "Portfolio",
     "game": "Jeu Unity",
@@ -9,6 +10,8 @@
     "cta": "Lancez-vous !"
   },
   "hero": {
+    "artisans_question": "Artisan ou petite entreprise ?",
+    "artisans_link": "Voir ce que nous faisons pour vous",
     "title_part1": "Sites web, apps & IA.",
     "title_part2": "Du code sur mesure.",
     "description": "BKN Tech conçoit des sites web, des applications mobiles et des solutions d’intelligence artificielle sur mesure. Basés à Paris, nous accompagnons votre projet du cadrage au développement et créons notre propre jeu vidéo coopératif : Vacuum Protocol.",
@@ -81,6 +84,7 @@
     "subtitle": "Prestations de services B2B sur mesure."
   },
   "portfolio": {
+    "clients_title": "Sites de nos clients",
     "title": "Portfolio",
     "subtitle": "Découvrez nos réalisations et projets d'innovation.",
     "explore": "Explorer la section",
@@ -290,12 +294,12 @@
     "privacy": {
       "title_part1": "Politique de",
       "title_part2": "Confidentialité",
-      "subtitle": "Protection des données personnelles & Conformité RGPD — Dernière mise à jour : 28 juillet 2026",
+      "subtitle": "Protection des données personnelles & Conformité RGPD — Dernière mise à jour : 26 décembre 2026",
       "sec1_title": "1. Responsable du Traitement",
       "sec1_body": "Le responsable du traitement des données à caractère personnel collectées sur ce site est :",
       "sec1_contact": "Pour toute question relative à la protection de vos données, vous pouvez nous contacter par email :",
       "sec2_title": "2. Données Collectées & Finalités",
-      "sec2_body": "Nous collectons uniquement les données transmises volontairement via notre formulaire de contact :",
+      "sec2_body": "Sur ce site, nous collectons les données que vous transmettez volontairement avec notre formulaire de contact. Les offres promotionnelles (section 7) et la prospection professionnelle (section 8) sont décrites à part. Formulaire de contact :",
       "sec2_li1": "Identité : Nom, Prénom",
       "sec2_li2": "Coordonnées : Adresse e-mail, Téléphone",
       "sec2_li3": "Contenu de la demande : Sujet et Message",
@@ -305,7 +309,7 @@
       "sec3_li1": "Demandes d'information : 3 ans maximum à compter du dernier contact émanant de votre part.",
       "sec3_li2": "Relations commerciales : Pendant toute la durée de la relation contractuelle, puis 5 à 10 ans selon les obligations légales comptables et fiscales.",
       "sec4_title": "4. Destinataires & Hébergement",
-      "sec4_body": "Vos données sont strictement destinées aux membres de l'équipe de Bkn Tech. Aucune revente ni cession à des tiers.",
+      "sec4_body": "Vos données sont strictement destinées aux membres de l'équipe de Bkn Tech. Aucune revente ni cession à des tiers. Les prestataires techniques utilisés pour la prospection professionnelle sont indiqués à la section 8.",
       "sec4_sub": "Nos infrastructures d'hébergement et de routage d'emails sont opérées par OVHcloud SAS sur des serveurs sécurisés situés exclusivement en France / Union Européenne.",
       "sec5_title": "5. Cookies & Technologies de Stockage",
       "sec5_body": "Ce site n'utilise aucun cookie de ciblage publicitaire ni aucun traceur tiers à des fins d'analyse comportementale (ex: Google Analytics, Facebook Pixel). Nous utilisons uniquement du stockage local technique strictement nécessaire au fonctionnement de l'interface (ex: mémorisation de votre langue de préférence FR/EN via i18nextLng). Conformément aux directives de la CNIL, ces éléments techniques sont dispensés de consentement préalable.",
@@ -321,6 +325,17 @@
       "sec6_card4_desc": "Recevoir vos données dans un format structuré et lisible.",
       "sec6_footer1": "Pour exercer l'un de ces droits, contactez-nous par email à :",
       "sec6_footer2": "Si vous estimez après nous avoir contactés que vos droits ne sont pas respectés, vous pouvez adresser une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés) sur leur site",
+      "sec8_title": "8. Prospection professionnelle par e-mail",
+      "sec8_body": "Nous écrivons à des entreprises pour leur proposer un service en rapport avec leur activité : créer, refaire ou réparer leur site internet, ou leur fournir un petit outil en ligne. Vous avez reçu un message de notre part ? Voici ce que nous savons de vous et comment nous arrêter.",
+      "sec8_items": [
+        ["Données utilisées","Nom de l'entreprise, métier, ville, département, numéro SIREN, adresse du site, adresse e-mail professionnelle publiée, ce que nous avons constaté sur votre présence en ligne, nos messages et vos réponses."],
+        ["Source","Des pages publiques : le site de l'entreprise, ou la page d'un annuaire, d'une mairie ou d'un salon qui la présente. Notre premier message indique le site où votre adresse est publiée. Nous n'achetons aucun fichier."],
+        ["Base légale","Notre intérêt légitime à faire connaître nos services à des professionnels (article 6.1.f du RGPD)."],
+        ["Refuser nos messages","Répondez « non merci » au message reçu ou écrivez à contact@bkntech.fr. C'est gratuit, sans motif à donner, et nous ne vous écrivons plus."],
+        ["Durée","Trois ans au plus à compter de la collecte ou de votre dernier contact. Si vous refusez nos messages, nous gardons seulement de quoi ne plus vous écrire, pendant au moins trois ans à compter de votre refus."],
+        ["Destinataires","L'équipe de BKN Tech et ses prestataires techniques : OVHcloud (hébergement et messagerie), Anthropic (assistant d'intelligence artificielle Claude, qui aide à lire les pages publiques et à rédiger nos messages) et Discord (alertes internes, dont vos réponses). Anthropic et Discord sont des entreprises américaines : des données peuvent être traitées hors de l'Union européenne."],
+        ["Vos autres droits","Accès, rectification, effacement et limitation, comme indiqué à la section 6, ainsi que la réclamation auprès de la CNIL."]
+      ],
       "sec7_title": "7. Offres et codes promotionnels",
       "sec7_body": "Selon l'offre, nous traitons : (a) si vous réclamez un code via la connexion Google, votre identifiant de compte Google, vos prénom et nom, votre adresse e-mail et la date de réservation (nous ne recevons ni votre mot de passe ni d'autres informations de votre compte) ; (b) si nous vous envoyons un code personnel, l'adresse e-mail à laquelle nous l'envoyons ; (c) quand un code est utilisé, la date d'utilisation et une référence interne (par exemple un numéro de facture). La page publique d'un code n'affiche jamais votre adresse e-mail.",
       "sec7_purpose": "Finalité & base légale : attribuer et suivre les codes promotionnels, éviter les doublons et les abus (mesures précontractuelles - Art. 6.1.b RGPD). Conservation : jusqu'à 12 mois après la fin de l'offre. Les codes envoyés par e-mail partent de notre messagerie habituelle : aucun prestataire d'envoi n'est utilisé. Sur les pages d'offre à réclamation uniquement, le script de connexion de Google est chargé : Google reçoit alors votre adresse IP, selon sa propre politique de confidentialité."
