@@ -3,7 +3,9 @@
 ## Page artisans — 2026-12-26
 
 - [x] Page `/artisans`, accès depuis l'accueil, exemples DKP et KinDrive, section prospection de la politique de confidentialité.
-- [ ] Obtenir l'accord de Baken, publier, puis contrôler la page et le formulaire en ligne.
+- [x] Obtenir l'accord de Baken, publier, puis contrôler la page en ligne.
+- [x] Vidéos de DKP et KinDrive dans le portfolio et sur `/artisans`.
+- [ ] Faire un envoi réel du formulaire de contact depuis `/artisans`.
 - [x] Vrai thème clair (ampoule du pied de page) à la place de l'écran blanc.
 - [x] Après publication, mettre à jour la fiche DKP (titre, images) et créer la fiche KinDrive en ligne (données de production, hors déploiement).
 - [ ] Supprimer les données de prospection après 3 ans, comme annoncé dans la politique de confidentialité.

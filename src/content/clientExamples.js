@@ -4,6 +4,7 @@ export const clientExamples = [
   {
     id: 'dkp', name: 'DKP Rénovation', url: 'https://dkp95.fr/', domain: 'dkp95.fr',
     desktop: '/portfolio/clients/dkp-accueil.webp', mobile: '/portfolio/clients/dkp-devis-mobile.webp',
+    video: '/portfolio/dkp/visite.mp4',
     fr: {
       trade: 'Entreprise de rénovation',
       body: 'Le site présente les services et les chantiers de l’entreprise. Le client remplit sa demande de devis en ligne, depuis son téléphone ou son ordinateur.',
@@ -20,6 +21,7 @@ export const clientExamples = [
   {
     id: 'kindrive', name: 'KinDrive', url: 'https://kindrive.fr/', domain: 'kindrive.fr',
     desktop: '/portfolio/clients/kindrive-accueil.webp', mobile: '/portfolio/clients/kindrive-mobile.webp',
+    video: '/portfolio/kindrive/visite.mp4',
     fr: {
       trade: 'Auto-école à Montmorency',
       body: 'Le site présente l’auto-école et ses formations. L’élève choisit sa formule et commence son inscription en ligne, ou appelle directement.',

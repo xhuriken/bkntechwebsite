@@ -6,6 +6,8 @@ import Button from '../components/Button';
 import { formatLocaleDate } from '../utils/dateFormatter';
 import VacuumParticles from '../components/VacuumParticles';
 import { useImageLightbox } from '../context/ImageLightboxContext';
+import VideoButton from '../components/VideoButton';
+import { getPostVideo } from '../utils/postVideo';
 import { useAdmin } from '../context/AdminContext';
 import ProjectCard from '../components/ProjectCard';
 import EmptyCategoryState from '../components/EmptyCategoryState';
@@ -505,7 +507,7 @@ export default function Portfolio() {
                             <div
                               key={post.id}
                               onClick={() => setSelectedIndices(prev => ({ ...prev, [cat.key]: idx }))}
-                              className={`flex-shrink-0 w-[360px] sm:w-[440px] rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 flex flex-col group cursor-pointer border ${isActive
+                              className={`relative flex-shrink-0 w-[360px] sm:w-[440px] rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 flex flex-col group cursor-pointer border ${isActive
                                 ? `opacity-100 scale-100 border-white/10 bg-surface-container-low/80 shadow-[0_0_30px_${theme.shadow}]`
                                 : 'opacity-70 hover:opacity-95 scale-[0.98] border-white/5 bg-surface-container-low/20'
                                 }`}
@@ -633,6 +635,13 @@ export default function Portfolio() {
                                   </div>
                                 </div>
                               </Link>
+
+                              {/* Hors du lien : la vidéo s'ouvre sans quitter le portfolio */}
+                              {getPostVideo(post) && (
+                                <div className="absolute top-8 left-0 right-[130px] sm:right-[145px] aspect-video flex items-end justify-end p-2.5 pointer-events-none">
+                                  <VideoButton src={getPostVideo(post)} title={post.title[currentLang] || post.title['fr']} poster={getMediaThumbnail(post)} />
+                                </div>
+                              )}
                             </div>
                           );
                         })}

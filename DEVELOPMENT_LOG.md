@@ -2,6 +2,22 @@
 
 Ce journal retrace toutes les décisions techniques, les modifications de code et les résolutions de bugs apportées au projet.
 
+## [2026-12-26] Vidéos des sites clients (DKP et KinDrive)
+
+### Tâche
+Montrer en 25 secondes les pages et les animations des deux sites clients, sans quitter le portfolio.
+
+### Modifications
+- `public/portfolio/{dkp,kindrive}/visite.mp4` : vidéos muettes 1920 x 1080, 60 images/s, 4,3 et 4,6 Mo, filmées sur les sites en ligne (ordinateur puis téléphone). Aucun avis, nom de client ni visage.
+- `src/components/VideoButton.jsx`, `src/utils/postVideo.js` : bouton « Voir la vidéo » sur la carte du portfolio, la fiche ouverte et `/artisans`.
+- `ImageLightboxContext.jsx` : la visionneuse lit aussi les vidéos ; le focus va sur « Fermer » puis revient au bouton.
+- `ProjectCard.jsx` : la galerie ne compte que les images. `api/posts.json` : un emplacement `video` ajouté aux deux fiches.
+
+### Justification Technique
+- L'image principale reste affichée : la vidéo n'est téléchargée qu'au clic. Le bouton est hors du lien de la carte.
+- Nginx garde les vidéos un an en cache : pour en remplacer une, changer le nom du fichier.
+- Vérifié : lecture, fermeture par Échap, retour du focus, aucune vidéo chargée avant le clic, à 1440 et 390 px dans les deux thèmes.
+
 ## [2026-12-26] Vrai thème clair à la place de l'écran blanc
 
 ### Tâche

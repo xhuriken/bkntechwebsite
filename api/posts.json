@@ -23,6 +23,10 @@
       {
         "type": "image",
         "url": "/portfolio/kindrive/questions.webp"
+      },
+      {
+        "type": "video",
+        "url": "/portfolio/kindrive/visite.mp4"
       }
     ],
     "title": {
@@ -181,6 +185,12 @@
         "type": "image",
         "sourceType": "url",
         "url": "/portfolio/dkp/devis.webp"
+      },
+      {
+        "id": "slot-5",
+        "type": "video",
+        "sourceType": "url",
+        "url": "/portfolio/dkp/visite.mp4"
       }
     ],
     "title": {

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { clientExamples } from '../content/clientExamples';
+import VideoButton from './VideoButton';
 
 /** Sites clients : capture d'ordinateur, capture de téléphone posée dessus, texte court et lien. */
 export default function ClientExamples({ title }) {
@@ -23,6 +24,7 @@ export default function ClientExamples({ title }) {
                   src={site.mobile} alt={copy.mobileAlt} width="480" height="737" loading="lazy" decoding="async"
                   className="absolute right-0 bottom-0 w-[24%] h-auto rounded-lg md:rounded-xl border-2 md:border-4 border-surface-bright shadow-2xl"
                 />
+                <VideoButton src={site.video} title={site.name} poster={site.desktop} className={`absolute left-3 bottom-[calc(11%+0.75rem)] md:bottom-[calc(11%+1.25rem)] ${index % 2 ? 'md:left-auto md:right-[calc(24%+1.25rem)]' : 'md:left-5'}`} />
               </div>
               <div className="md:col-span-4">
                 <h3 className="font-display font-bold text-2xl text-on-surface">{site.name}</h3>

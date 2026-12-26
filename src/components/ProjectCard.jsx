@@ -6,6 +6,8 @@ import { formatLocaleDate } from '../utils/dateFormatter';
 import { detailedProjects } from '../utils/detailedProjects';
 import BrandPill from './BrandPill';
 import Button from './Button';
+import VideoButton from './VideoButton';
+import { getPostVideo } from '../utils/postVideo';
 
 export default function ProjectCard({ post, onEdit, openLightbox }) {
   const { t, i18n } = useTranslation();
@@ -74,8 +76,10 @@ export default function ProjectCard({ post, onEdit, openLightbox }) {
   }
 
   // Gallery items extraction
-  const galleryItems = post.slots && post.slots.length > 1
-    ? post.slots
+  const videoUrl = getPostVideo(post);
+  const imageSlots = videoUrl ? post.slots.filter((slot) => slot.type !== 'video') : post.slots;
+  const galleryItems = imageSlots && imageSlots.length > 1
+    ? imageSlots
     : extraDetailed?.gallery
     ? extraDetailed.gallery.map(url => ({ type: 'image', url }))
     : [];
@@ -365,7 +369,10 @@ export default function ProjectCard({ post, onEdit, openLightbox }) {
                         className="space-y-6"
                       >
                         {/* Large Media Display */}
-                        <div className="w-full overflow-hidden bg-black/60 rounded-2xl border border-white/10 shadow-2xl">
+                        <div className="relative w-full overflow-hidden bg-black/60 rounded-2xl border border-white/10 shadow-2xl">
+                          {videoUrl && !ytId && !isNativeVideo && (
+                            <VideoButton src={videoUrl} title={title} poster={mediaUrl} className="absolute right-3 bottom-3 md:right-5 md:bottom-5" />
+                          )}
                           {ytId ? (
                             <div className="aspect-video w-full">
                               <iframe
