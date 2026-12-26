@@ -32,7 +32,6 @@ export const artisans = {
     contactBody: 'Quelques lignes suffisent. Si vous préférez être rappelé, laissez votre numéro dans le message.',
     subject: 'Demande depuis la page artisans',
     placeholder: 'Votre métier, votre ville et ce qu’il vous faut',
-    privacy: 'Votre message sert seulement à vous répondre.', privacyLink: 'Vos données et vos droits',
   },
   en: {
     heading: 'A website for your business, made to get you calls.',
@@ -63,6 +62,5 @@ export const artisans = {
     contactBody: 'A few lines are enough. If you would rather be called back, leave your number in the message.',
     subject: 'Request from the small business page',
     placeholder: 'Your trade, your town and what you need',
-    privacy: 'Your message is only used to reply to you.', privacyLink: 'Your data and your rights',
   },
 };

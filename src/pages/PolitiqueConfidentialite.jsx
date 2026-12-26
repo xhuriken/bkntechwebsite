@@ -128,6 +128,7 @@ export default function PolitiqueConfidentialite() {
           </h2>
           <div className="text-sm font-normal text-on-surface leading-relaxed">
             {t('legal.privacy.sec5_body')}
+            <p className="mt-3">{t('legal.privacy.sec5_logs')}</p>
           </div>
         </motion.section>
 
@@ -162,7 +163,7 @@ export default function PolitiqueConfidentialite() {
               {t('legal.privacy.sec6_footer1')}{' '}
               <a href="mailto:contact@bkntech.fr" className="text-secondary hover:underline font-semibold">
                 contact@bkntech.fr
-              </a>.<br />
+              </a>. {t('legal.privacy.sec6_delay')}<br />
               {t('legal.privacy.sec6_footer2')}{' '}
               <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
                 www.cnil.fr

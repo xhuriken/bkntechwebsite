@@ -537,11 +537,7 @@ export default function ContactForm({ simple = null }) {
                       {t('contact.send_btn')}
                     </Button>
                   </div>
-                  {simple && (
-                    <p className="text-sm text-on-surface-variant text-center mt-5">
-                      {simple.privacy} <Link to="/politique-de-confidentialite" className="text-primary underline underline-offset-4">{simple.privacyLink}</Link>
-                    </p>
-                  )}
+                  <p className="text-sm text-on-surface-variant text-center mt-5">{t('contact.privacy_note')} <Link to="/politique-de-confidentialite" className="text-primary underline underline-offset-4">{t('contact.privacy_link')}</Link></p>
                 </motion.form>
               )}
             </AnimatePresence>

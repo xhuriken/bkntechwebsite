@@ -2,6 +2,25 @@
 
 Ce journal retrace toutes les décisions techniques, les modifications de code et les résolutions de bugs apportées au projet.
 
+## [2026-12-26] Politique de confidentialité appliquée par le code
+
+### Tâche
+Faire tenir par le site ce que la politique annonce, et corriger ce qu'elle disait de faux.
+
+### Modifications
+- `api/promo/rules/retention.js` : 12 mois après la fin d'une offre, identité des codes effacée (au démarrage de l'API, puis chaque jour). La ligne reste pour les statistiques. Une offre active sans date de fin n'est jamais purgée.
+- `api/promo/droits.js` : voir ou effacer les données d'une adresse. Lancé par `ssh bkn-vps prospection donnees <adresse>` et `prospection effacer <adresse> oui`.
+- `api/promo/admin/campaigns.js` : modifier une offre archivée ne repousse plus sa date d'archivage.
+- `nginx.conf` : adresse IP raccourcie avant l'écriture dans le journal.
+- `src/index.css`, `index.html` : polices et icônes servies par le site (paquets `@fontsource-variable/*`, `fontawesome-free` 6.5.1). Plus aucune requête vers Google ni Cloudflare hors pages d'offre.
+- Politique fr et en : téléphone retiré (le formulaire n'en demande pas), thème et journaux ajoutés, délai de réponse d'un mois, durées précisées.
+- `ContactForm.jsx` : mention « Vos données et vos droits » sous le formulaire de toutes les pages.
+
+### Justification Technique
+- `secure_delete` : SQLite écrase ce qui est effacé au lieu de le laisser lisible dans le fichier.
+- Les demandes du formulaire ne sont pas stockées : elles vivent dans la boîte mail. Le bilan du vendredi signale les messages de plus de trois ans, leur suppression reste manuelle.
+- Vérifié : 73 tests d'API, rendu identique à 1440 et 390 px dans les deux thèmes, aucun domaine tiers contacté.
+
 ## [2026-12-26] Vidéos des sites clients (DKP et KinDrive)
 
 ### Tâche

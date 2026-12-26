@@ -49,9 +49,11 @@ export function updateCampaign(db, id, values, now = new Date().toISOString()) {
   const current = getCampaign(db, id);
   if (!current) return { status: 'unknown' };
   if (current.codes > 0 && values.mode !== current.mode) return { status: 'locked' };
+  // Date d'archivage gardée : elle fixe l'effacement des données 12 mois plus tard (rules/retention.js).
+  const updatedAt = current.status === 'archived' && values.status === 'archived' ? current.updatedAt : now;
   try {
     db.prepare(`UPDATE promo_campaigns SET ${COLUMNS.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE id = ?`)
-      .run(...COLUMNS.map((k) => values[k]), now, id);
+      .run(...COLUMNS.map((k) => values[k]), updatedAt, id);
     return { status: 'updated', campaign: getCampaign(db, id) };
   } catch (error) {
     if (/UNIQUE.*slug/.test(error.message)) return { status: 'taken' };

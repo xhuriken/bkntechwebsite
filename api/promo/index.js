@@ -7,7 +7,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { openPromoDb } from './store/openDb.js';
+import { openPromoDb, promoDbPath } from './store/openDb.js';
+import { schedulePurge } from './rules/retention.js';
 import { createGoogleVerifier } from './google.js';
 import { createCampaignAdminHandler } from './admin/router.js';
 import { createApiKeyCheck } from './admin/apiKey.js';
@@ -22,12 +23,12 @@ const unavailable = (reason) => {
 export function createPromoRoutes(env = process.env) {
   let db;
   try {
-    // Fichier dans un dossier monté en volume Docker : il survit aux redéploiements.
-    const dbPath = env.PROMO_DB_PATH || path.resolve(process.cwd(), 'api', 'data', 'promo.sqlite');
+    const dbPath = promoDbPath(env);
     fs.mkdirSync(path.dirname(dbPath), { recursive: true });
     const opened = openPromoDb(dbPath);
     db = opened.db;
     if (opened.moved > 0) console.log(`[promo] ${opened.moved} code(s) repris de l'ancienne version`);
+    schedulePurge(db);
   } catch (error) {
     const off = unavailable(`base promo : ${error.message}`);
     return { publicRoute: off, campaignAdminRoute: off };
