@@ -2,6 +2,20 @@
 
 Ce journal retrace toutes les décisions techniques, les modifications de code et les résolutions de bugs apportées au projet.
 
+## [2026-12-26] Vrai thème clair à la place de l'écran blanc
+
+### Tâche
+L'ampoule du pied de page posait un écran blanc par-dessus le site (« Flashbang ») : page vide, textes invisibles. Elle active maintenant un vrai thème clair.
+
+### Modifications
+- `src/theme-light.css` : thème clair par variables sous `<html data-theme="light">`. `--color-white` et `--color-black` y sont échangés, donc `bg-white/5`, `text-white` ou `bg-black/40` s'adaptent sans toucher aux composants. Classe `theme-dark` pour une zone qui doit rester sombre (image agrandie).
+- `src/utils/theme.js`, `src/components/ThemeToggle.jsx` : bascule, choix mémorisé dans le navigateur (`bkn-theme`). `index.html` : thème posé avant l'affichage, sans flash.
+- `Footer.jsx` : écran blanc retiré. `Navbar`, `Portfolio`, `ContactForm`, `EmptyCategoryState`, `index.css` : couleurs fixes remplacées par des variables.
+
+### Justification Technique
+- Le sombre reste le thème par défaut : c'est l'identité du site. Une couleur nouvelle passe par une variable, jamais par un code écrit dans la classe.
+- Vérifié : 14 pages en 1440 et 390 px dans les deux thèmes, sombre inchangé, contraste de 5,6:1 ou plus pour les couleurs pleines, bascule gardée au rechargement, états ouverts, administration et offre avec données simulées.
+
 ## [2026-12-26] Page pour les artisans et petites entreprises
 
 ### Tâche
@@ -17,7 +31,7 @@ Donner aux artisans contactés par e-mail une page courte et claire, facile à t
 
 ### Justification Technique
 - Les captures sont dans `public/portfolio/clients/`, car le déploiement exclut `public/uploads/`.
-- `api/posts.json` est aussi exclu du déploiement : le titre et les images de DKP restent à changer en ligne, dans l'administration du portfolio.
+- `api/posts.json` est aussi exclu du déploiement : la fiche DKP a été mise à jour en ligne par la clé du portfolio, et la fiche KinDrive ajoutée sur le serveur (sauvegarde faite avant).
 - Vérifié : lint, tests API, build de production, `check:seo`, parcours au clavier, envoi du formulaire simulé, captures ordinateur et téléphone debout et couché.
 
 ## [2026-10-24] Intégration sur main et préparation du déploiement SEO

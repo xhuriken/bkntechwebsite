@@ -66,7 +66,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 bg-[#12131b]/95 backdrop-blur-2xl border-b border-white/10 py-4 px-6 md:px-12 flex items-center justify-between transition-transform duration-300 ease-in-out ${
+    <nav className={`fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-2xl border-b border-white/10 py-4 px-6 md:px-12 flex items-center justify-between transition-transform duration-300 ease-in-out ${
       isVisible ? 'translate-y-0' : '-translate-y-full'
     } shadow-2xl`}>
       {/* Passive Fine Noise Texture background */}

@@ -231,6 +231,8 @@
     }
   },
   "footer": {
+    "theme_light": "Passer au thème clair",
+    "theme_dark": "Revenir au thème sombre",
     "copyright": "© 2026 BKN Tech. Tous droits réservés.",
     "description": "Ingénierie de plateformes sur mesure & développement de jeux multijoueurs. Excellence technique & esthétique.",
     "navigation": "Navigation",

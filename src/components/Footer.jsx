@@ -1,32 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import InteractiveNetwork from './InteractiveNetwork';
 import { useAdmin } from '../context/AdminContext';
 import ServiceLinks from './ServiceLinks';
+import ThemeToggle from './ThemeToggle';
 import { DISCORD_URL } from '../utils/socialLinks';
 
 export default function Footer() {
   const { t } = useTranslation();
   const { isAdmin, setIsLoginModalOpen, logout } = useAdmin();
-  const [isFlashbang, setIsFlashbang] = useState(false);
-
 
   return (
     <>
-      {/* FLASHBANG FULLSCREEN OVERLAY (Stays until lightbulb is clicked again) */}
-      {isFlashbang && (
-        <div
-          className="fixed inset-0 bg-white z-[99998] pointer-events-auto cursor-default animate-in fade-in duration-75"
-        />
-      )}
-
-      <footer className={`w-full border-t border-white/5 pt-4 pb-4 px-6 md:px-12 relative mt-auto overflow-hidden transition-colors duration-300 ${
-        isFlashbang ? 'z-[99999] bg-white text-black' : 'z-10 bg-surface-container-lowest/30 backdrop-blur-md'
-      }`}>
+      <footer className="w-full border-t border-white/5 pt-4 pb-4 px-6 md:px-12 relative mt-auto overflow-hidden transition-colors duration-300 z-10 bg-surface-container-lowest/30 backdrop-blur-md">
         {/* Passive Noise Texture background */}
         <div 
-          className={`absolute inset-0 opacity-15 pointer-events-none transition-opacity duration-300 ${isFlashbang ? 'opacity-0' : 'opacity-15'}`} 
+          className="absolute inset-0 opacity-15 pointer-events-none" 
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
             backgroundBlendMode: 'soft-light'
@@ -39,7 +29,7 @@ export default function Footer() {
           <div className="lg:col-span-8 flex flex-col justify-between gap-8 pb-1">
             
             {/* Row 1: Columns */}
-            <div className={`grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch transition-opacity duration-300 ${isFlashbang ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
               {/* Column 1: Identity & Socials */}
               <div className="md:col-span-6 flex flex-col gap-4 md:border-r border-white/5 md:pr-8 mt-4 lg:mt-6">
                 <div className="flex items-center gap-1.5">
@@ -121,21 +111,18 @@ export default function Footer() {
             </div>
 
             {/* Row 2: Bottom copyright / authors inside Part 1 */}
-            <div className={`pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-wider font-sans font-medium mb-1 transition-colors duration-300 ${
-              isFlashbang ? 'border-t border-black/10' : 'border-t border-white/5 text-on-surface-variant/40'
-            }`}>
-              <div className={`transition-opacity duration-300 ${isFlashbang ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+            <div className="pt-6 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-wider font-sans font-medium mb-1 border-t border-white/5 text-on-surface-variant/40">
+              <div>
                 BKN TECH &copy; {new Date().getFullYear()} &mdash; {t('footer.rights')}
               </div>
 
               <div className="flex items-center gap-4 font-sans font-semibold normal-case">
-                <span className={`transition-opacity duration-300 ${isFlashbang ? 'opacity-0 pointer-events-none' : 'text-on-surface-variant/60'}`}>
+                <span className="text-on-surface-variant/60">
                   Enrique Puerto, Célestin Honvault
                 </span>
 
                 {/* Admin Auth Toggle in Footer */}
-                {!isFlashbang && (
-                  isAdmin ? (
+                {isAdmin ? (
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] lowercase">
                       <span className="text-green-400 font-bold">
                         Admin
@@ -171,26 +158,9 @@ export default function Footer() {
                       <i className="fa-solid fa-lock text-[9px]"></i>
                       <span>Admin</span>
                     </button>
-                  )
                 )}
 
-                {/* Ultra-Minimal Discrete Lightbulb Easter Egg Button (Stays at exact footer position) */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsFlashbang(prev => !prev);
-                  }}
-                  title={isFlashbang ? "Éteindre le Flashbang" : "Flashbang !"}
-                  aria-label="Flashbang Easter Egg"
-                  className={`transition-all duration-300 cursor-pointer p-1 rounded-md inline-flex items-center justify-center ${
-                    isFlashbang
-                      ? 'text-black hover:scale-140'
-                      : 'text-white/20 hover:text-white hover:scale-130'
-                  }`}
-                >
-                  <i className={`fa-solid fa-lightbulb ${isFlashbang ? 'text-base text-black' : 'text-[11px]'}`} />
-                </button>
+                <ThemeToggle />
               </div>
 
             </div>
@@ -198,7 +168,7 @@ export default function Footer() {
           </div>
 
           {/* Part 2: Interactive Cyberpunk Vector Node Canvas (Right) - col-span-4 */}
-          <div className={`lg:col-span-4 flex transition-opacity duration-300 ${isFlashbang ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+          <div className="lg:col-span-4 flex">
             <InteractiveNetwork />
           </div>
 

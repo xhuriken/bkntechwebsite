@@ -468,8 +468,8 @@ export default function Portfolio() {
                   return (
                     <div className="relative overflow-hidden w-full px-1 py-4 -mx-1">
                       {/* Gradient overlay fades for soft overflow masking */}
-                      <div className={`absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-[#12131b] to-transparent pointer-events-none z-20 transition-opacity duration-300 ${offsetIndex > 0 ? 'opacity-100' : 'opacity-0'}`} />
-                      <div className={`absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#12131b] to-transparent pointer-events-none z-20 transition-opacity duration-300 ${isMobile
+                      <div className={`absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-surface to-transparent pointer-events-none z-20 transition-opacity duration-300 ${offsetIndex > 0 ? 'opacity-100' : 'opacity-0'}`} />
+                      <div className={`absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-surface to-transparent pointer-events-none z-20 transition-opacity duration-300 ${isMobile
                         ? (offsetIndex < N - 1 ? 'opacity-100' : 'opacity-0')
                         : (N <= 3
                           ? (offsetIndex < 1 ? 'opacity-100' : 'opacity-0')

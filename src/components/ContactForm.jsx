@@ -362,7 +362,7 @@ export default function ContactForm({ simple = null }) {
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none z-0"
             style={{
-              backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.15) 1px, transparent 0)',
+              backgroundImage: 'radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-white) 15%, transparent) 1px, transparent 0)',
               backgroundSize: '16px 16px'
             }}
           />

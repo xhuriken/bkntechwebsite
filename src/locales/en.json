@@ -231,6 +231,8 @@
     }
   },
   "footer": {
+    "theme_light": "Switch to light theme",
+    "theme_dark": "Back to dark theme",
     "copyright": "© 2026 BKN Tech. All rights reserved.",
     "description": "Custom platform engineering & multiplayer game development. Technical and aesthetic excellence.",
     "navigation": "Navigation",

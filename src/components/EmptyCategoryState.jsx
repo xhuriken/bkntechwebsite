@@ -119,7 +119,7 @@ export default function EmptyCategoryState({ category, isAdmin = false, onOpenCr
       <div 
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
-          backgroundImage: 'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(to right, var(--color-white) 1px, transparent 1px), linear-gradient(to bottom, var(--color-white) 1px, transparent 1px)',
           backgroundSize: '24px 24px'
         }}
       />

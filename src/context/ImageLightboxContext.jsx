@@ -39,7 +39,7 @@ export function ImageLightboxProvider({ children }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={closeLightbox}
-            className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center p-4 md:p-8 select-none cursor-zoom-out"
+            className="theme-dark fixed inset-0 z-[9999] bg-black/90 backdrop-blur-xl flex flex-col items-center justify-center p-4 md:p-8 select-none cursor-zoom-out"
           >
             {/* Top Control Bar */}
             <div className="absolute top-4 right-4 md:top-6 md:right-8 z-10 flex items-center gap-3">

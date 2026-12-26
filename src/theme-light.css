@@ -1,0 +1,95 @@
+/* Thème clair : <html data-theme="light">, posé par utils/theme.js (ampoule du pied de page).
+   Tout le site passe par des variables. « white » et « black » sont échangés : bg-white/5, border-white/10,
+   text-white et bg-black/40 deviennent encre ou papier sans toucher aux composants. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-white: #14152b;
+  --color-black: #ffffff;
+
+  --color-surface: #f4f4fb;
+  --color-surface-bright: #ffffff;
+  --color-surface-dim: #e6e6f2;
+  --color-surface-variant: #dcdcec;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #fbfbfe;
+  --color-surface-container: #f0f0f8;
+  --color-surface-container-high: #e8e8f3;
+  --color-surface-container-highest: #dfdfed;
+
+  --color-primary: #474dbd;
+  --color-primary-container: #dfe0ff;
+  --color-secondary: #04704f;
+  --color-secondary-container: #c4f3df;
+  --color-tertiary: #8a5200;
+  --color-tertiary-container: #ffe3bd;
+  --color-software: #03618f;
+
+  --color-on-surface: #1b1c30;
+  --color-on-surface-variant: #4b4c6b;
+  --color-on-primary: #ffffff;
+  --color-outline: #6c6d86;
+  --color-outline-variant: #c5c5d8;
+
+  --color-red-300: #b91c1c;
+  --color-red-400: #b91c1c;
+  --color-red-950: #fee2e2;
+  --color-green-400: #15703a;
+  --color-cyan-400: #0e6680;
+  --color-amber-400: #8f4a00;
+  --color-orange-400: #a83e0b;
+  --color-pink-400: #b0226c;
+  --color-neutral-900: #ffffff;
+  --color-zinc-900: #ffffff;
+
+  --surface: var(--color-surface);
+  --primary: var(--color-primary);
+  --on-surface: var(--color-on-surface);
+}
+
+/* Zone qui reste sombre dans les deux thèmes (visionneuse, vidéos). */
+:root[data-theme="light"] .theme-dark {
+  color-scheme: dark;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-primary: #bec2ff;
+  --color-on-surface: #e3e1ed;
+  --color-on-surface-variant: #ababcf;
+  color: var(--color-on-surface);
+}
+
+/* Fond rouge plein : le texte reste blanc. */
+:root[data-theme="light"] .bg-red-500.text-white,
+:root[data-theme="light"] .hover\:bg-red-500:hover {
+  color: #ffffff;
+  background-color: #c81e1e;
+}
+
+/* Logo et animations dessinées en couleurs claires : assombris, même teinte. */
+:root[data-theme="light"] img[src$="BknLogo.svg"] { filter: brightness(0.45) saturate(2.2); }
+:root[data-theme="light"] canvas { filter: brightness(0.5) saturate(1.8); }
+
+/* Ombres noires prévues pour un fond sombre : adoucies (les ombres colorées par classe gardent la main). */
+@layer base {
+  :root[data-theme="light"] * { --tw-shadow-color: rgb(60 62 120 / 0.14); }
+}
+
+/* Vidéos et lecteurs intégrés : bandes noires, comme partout ailleurs. */
+:root[data-theme="light"] :is(video, iframe).bg-black { background-color: #000000; }
+
+/* Textes très transparents : lisibles sur fond sombre, trop pâles sur fond clair. Le survol garde sa couleur. */
+:root[data-theme="light"] :is([class*="text-on-surface-variant/3"], [class*="text-on-surface-variant/4"],
+  [class*="text-on-surface-variant/5"], [class*="text-on-surface-variant/6"], [class*="text-on-surface-variant/7"],
+  [class~="text-white/20"], [class~="text-white/30"], [class~="text-white/40"], [class~="text-white/50"]):not(:hover, .group:hover *) {
+  color: #5f607c;
+}
+
+/* Bordures à 5 % d'encre : invisibles sur fond clair. Survol et saisie gardent leur couleur. */
+:root[data-theme="light"] [class~="border-white/5"]:not(:hover, :focus, :focus-within) {
+  border-color: color-mix(in srgb, var(--color-white) 12%, transparent);
+}
+:root[data-theme="light"] :is(input, textarea, select):not(:hover, :focus) {
+  border-color: color-mix(in srgb, var(--color-white) 45%, transparent);
+}
+/* Menu du téléphone : opaque, sinon le texte de la page se lit derrière. */
+:root[data-theme="light"] nav [class~="bg-surface-container-low/95"] { background-color: var(--color-surface-container-low); }
