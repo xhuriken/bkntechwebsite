@@ -12,8 +12,8 @@ Faire tenir par le site ce que la politique annonce, et corriger ce qu'elle disa
 - `api/promo/droits.js` : voir ou effacer les données d'une adresse. Lancé par `ssh bkn-vps prospection donnees <adresse>` et `prospection effacer <adresse> oui`.
 - `api/promo/admin/campaigns.js` : modifier une offre archivée ne repousse plus sa date d'archivage.
 - `nginx.conf` : adresse IP raccourcie avant l'écriture dans le journal.
-- `src/index.css`, `index.html` : polices et icônes servies par le site (paquets `@fontsource-variable/*`, `fontawesome-free` 6.5.1). Plus aucune requête vers Google ni Cloudflare hors pages d'offre.
-- Politique fr et en : téléphone retiré (le formulaire n'en demande pas), thème et journaux ajoutés, délai de réponse d'un mois, durées précisées.
+- `src/index.css`, `index.html` : polices et icônes servies par le site (paquets `@fontsource-variable/*`, `fontawesome-free` 6.5.1). Plus aucune requête vers Google ni Cloudflare hors pages d'offre. Police principale préchargée : aucun décalage au chargement, vitesse équivalente (LCP 2 à 2,6 s en 4G lente).
+- Politique fr et en : téléphone retiré (le formulaire n'en demande pas), langue mémorisée retirée (elle ne l'est pas), thème et journaux ajoutés, délai de réponse d'un mois, durées précisées.
 - `ContactForm.jsx` : mention « Vos données et vos droits » sous le formulaire de toutes les pages.
 
 ### Justification Technique
