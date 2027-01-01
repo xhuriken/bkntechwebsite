@@ -48,21 +48,33 @@
       "tag": "Web Sur Mesure",
       "title": "Sites & Applications web",
       "desc": "Landing pages sur mesure d'impact, sites vitrines optimisés SEO, et applications web réactives (Next.js, Node.js, Supabase, Stripe). Espaces clients, dashboards et automatisation.",
-      "features": ["Conception 100% sur mesure de A à Z", "Web Apps réactives, SaaS & E-Commerce", "Performances extrêmes & SEO soigné"]
+      "features": [
+        "Conception 100% sur mesure de A à Z",
+        "Web Apps réactives, SaaS & E-Commerce",
+        "Performances extrêmes & SEO soigné"
+      ]
     },
     "mobile": {
       "path": "C:/ProjetsMobile",
       "tag": "Mobile iOS & Android",
       "title": "Applications Mobiles Cross-Platform",
       "desc": "Applications mobiles fluides codées avec React Native et Flutter. Design soigneusement adapté aux standards iOS et Android avec accès aux fonctions matérielles du téléphone.",
-      "features": ["Biométrie (FaceID / TouchID) & GPS", "Notifications Push & Mode Hors-ligne", "Publication et suivi complet sur les Stores"]
+      "features": [
+        "Biométrie (FaceID / TouchID) & GPS",
+        "Notifications Push & Mode Hors-ligne",
+        "Publication et suivi complet sur les Stores"
+      ]
     },
     "ai": {
       "path": "C:/SolutionsIA",
       "tag": "IA & Automatisations",
       "title": "Assistants IA & Automatisations",
       "desc": "Intégration d'assistants IA sur mesure connectés à vos données, automatisation de tâches répétitives (OCR/documents) et installation de modèles IA privés locaux sans fuite de données.",
-      "features": ["Assistants de réponse & prospection 24/7", "OCR & Traitement automatique de documents", "IA Privée sur votre propre serveur (Ollama)"]
+      "features": [
+        "Assistants de réponse & prospection 24/7",
+        "OCR & Traitement automatique de documents",
+        "IA Privée sur votre propre serveur (Ollama)"
+      ]
     }
   },
   "game_home": {
@@ -211,7 +223,7 @@
     "success_desc": "Merci pour votre message. Nous l'avons bien reçu et reviendrons vers vous dans les plus brefs délais.",
     "back_btn": "Retour au formulaire",
     "send_btn": "Envoyer le Message",
-    "privacy_note": "Votre message sert seulement à vous répondre.",
+    "privacy_note": "Votre message sert seulement à vous répondre. Un contrôle anti-robot et une IA nous aident à écarter les spams.",
     "privacy_link": "Vos données et vos droits",
     "fields": {
       "name": "Votre Nom",
@@ -220,10 +232,8 @@
       "message": "Votre Message"
     },
     "status": {
-      "solving": "Résolution du défi de sécurité local...",
-      "sending": "Envoi du message...",
-      "error_send": "Une erreur est survenue lors de l'envoi.",
-      "error_conn": "Erreur de connexion avec le serveur."
+      "solving": "Vérification anti-robot...",
+      "sending": "Envoi du message..."
     },
     "validation": {
       "name": "Le nom est requis.",
@@ -231,6 +241,16 @@
       "email_invalid": "Format d'email invalide.",
       "subject": "Le sujet est requis.",
       "message": "Le message est requis."
+    },
+    "errors": {
+      "missing_fields": "Tous les champs sont requis.",
+      "invalid_email": "Format d'email invalide.",
+      "too_long": "Votre message est trop long (5000 caractères au plus).",
+      "too_many": "Trop d'envois depuis votre connexion. Réessayez dans une heure, ou écrivez à contact@bkntech.fr.",
+      "robot_check": "Le contrôle anti-robot a échoué. Réessayez, ou écrivez à contact@bkntech.fr.",
+      "robot_unavailable": "Le contrôle anti-robot n'a pas pu se charger. Écrivez à contact@bkntech.fr ou appelez le 06 61 20 14 18.",
+      "send_failed": "L'envoi a échoué. Écrivez à contact@bkntech.fr ou appelez le 06 61 20 14 18.",
+      "offline": "Erreur de connexion avec le serveur."
     }
   },
   "footer": {
@@ -298,7 +318,7 @@
     "privacy": {
       "title_part1": "Politique de",
       "title_part2": "Confidentialité",
-      "subtitle": "Protection des données personnelles & Conformité RGPD — Dernière mise à jour : 26 décembre 2026",
+      "subtitle": "Protection des données personnelles & Conformité RGPD — Dernière mise à jour : 1er janvier 2027",
       "sec1_title": "1. Responsable du Traitement",
       "sec1_body": "Le responsable du traitement des données à caractère personnel collectées sur ce site est :",
       "sec1_contact": "Pour toute question relative à la protection de vos données, vous pouvez nous contacter par email :",
@@ -307,16 +327,17 @@
       "sec2_li1": "Identité : le nom que vous indiquez",
       "sec2_li2": "Coordonnées : adresse e-mail",
       "sec2_li3": "Contenu de la demande : sujet, message et ce que vous choisissez d'y écrire",
-      "sec2_purpose": "Finalité & Base légale : Répondre à vos demandes de renseignements et établir des propositions commerciales (Intérêt légitime / Mesures précontractuelles - Art. 6.1 RGPD).",
+      "sec2_purpose": "Finalité & Base légale : Répondre à vos demandes de renseignements et établir des propositions commerciales (Intérêt légitime / Mesures précontractuelles - Art. 6.1 RGPD). Écarter les robots, les publicités et les arnaques (Intérêt légitime - Art. 6.1.f RGPD).",
       "sec3_title": "3. Durée de Conservation",
       "sec3_body": "Vos données personnelles sont conservées :",
       "sec3_li1": "Demandes d'information : 3 ans maximum à compter du dernier contact émanant de votre part.",
       "sec3_li2": "Relations commerciales : Pendant toute la durée de la relation contractuelle, puis 5 à 10 ans selon les obligations légales comptables et fiscales.",
       "sec4_title": "4. Destinataires & Hébergement",
-      "sec4_body": "Vos données sont strictement destinées aux membres de l'équipe de Bkn Tech. Aucune revente ni cession à des tiers. Les prestataires techniques utilisés pour la prospection professionnelle sont indiqués à la section 8.",
-      "sec4_sub": "Nos infrastructures d'hébergement et de routage d'emails sont opérées par OVHcloud SAS sur des serveurs sécurisés situés exclusivement en France / Union Européenne. Le formulaire de contact n'enregistre rien sur le site : votre message nous arrive par e-mail.",
+      "sec4_body": "Vos données sont destinées aux membres de l'équipe de Bkn Tech. Aucune revente. Pour les demandes du formulaire, nous utilisons ces prestataires techniques : OVHcloud (hébergement et messagerie), Cloudflare (contrôle anti-robot, section 5), Anthropic (assistant d'intelligence artificielle Claude) et Discord (alertes internes : votre nom, votre adresse e-mail et un extrait de votre message). Claude résume votre message et nous dit s'il ressemble à une vraie demande, à une publicité ou à une arnaque. Avant cette analyse, nous retirons votre nom, les adresses e-mail et les numéros de téléphone que notre programme reconnaît. Ce classement ne supprime rien et ne décide rien à votre sujet : tous les messages restent dans notre messagerie, où une personne peut les lire. Ceux de la prospection professionnelle sont indiqués à la section 8.",
+      "sec4_sub": "Notre site et notre messagerie sont hébergés par OVHcloud SAS en France / Union Européenne. Cloudflare, Anthropic et Discord sont des entreprises américaines : des données peuvent être traitées hors de l'Union européenne. Le formulaire de contact n'enregistre pas votre message sur le site : il nous arrive par e-mail.",
       "sec5_title": "5. Cookies, Stockage & Journaux",
       "sec5_body": "Ce site n'utilise aucun cookie publicitaire ni aucun outil de mesure d'audience (ex : Google Analytics, Facebook Pixel). Votre navigateur garde un seul réglage, quand vous changez de thème : clair ou sombre (bkn-theme). Conformément aux directives de la CNIL, cet élément technique est dispensé de consentement préalable. Les polices et les icônes sont hébergées sur notre site.",
+      "sec5_captcha": "Contrôle anti-robot : quand vous commencez à remplir le formulaire de contact, et seulement à ce moment, votre navigateur charge Cloudflare Turnstile. Cloudflare reçoit alors votre adresse IP et des informations techniques sur votre navigateur, pour vérifier que vous n'êtes pas un robot. Nous l'utilisons uniquement pour la sécurité du formulaire (intérêt légitime, article 6.1.f du RGPD). Cloudflare indique s'en servir aussi pour améliorer sa détection des robots : www.cloudflare.com/turnstile-privacy-policy. Vous préférez l'éviter ? Écrivez-nous à contact@bkntech.fr. Pour limiter les abus, notre serveur garde aussi votre adresse IP en mémoire pendant environ une heure, sans l'écrire sur le disque.",
       "sec5_logs": "Journaux du serveur : pour la sécurité et le dépannage (intérêt légitime, article 6.1.f du RGPD), notre serveur note chaque page demandée, la date, le navigateur et la page d'origine. Votre adresse IP est raccourcie avant d'être écrite. Les lignes les plus anciennes disparaissent dès que le journal atteint sa taille maximale, et à chaque mise à jour du site.",
       "sec6_title": "6. Vos Droits (Conformité RGPD)",
       "sec6_body": "Conformément à la réglementation européenne (RGPD UE 2016/679) et à la loi Informatique et Libertés, vous disposez des droits suivants concernant vos données personnelles :",
@@ -334,13 +355,13 @@
       "sec8_title": "8. Prospection professionnelle par e-mail",
       "sec8_body": "Nous écrivons à des entreprises pour leur proposer un service en rapport avec leur activité : créer, refaire ou réparer leur site internet, ou leur fournir un petit outil en ligne. Vous avez reçu un message de notre part ? Voici ce que nous savons de vous et comment nous arrêter.",
       "sec8_items": [
-        ["Données utilisées","Nom de l'entreprise, métier, ville, département, numéro SIREN, adresse du site, adresse e-mail professionnelle publiée, ce que nous avons constaté sur votre présence en ligne, nos messages et vos réponses."],
-        ["Source","Des pages publiques : le site de l'entreprise, ou la page d'un annuaire, d'une mairie ou d'un salon qui la présente. Notre premier message indique le site où votre adresse est publiée. Nous n'achetons aucun fichier."],
-        ["Base légale","Notre intérêt légitime à faire connaître nos services à des professionnels (article 6.1.f du RGPD)."],
-        ["Refuser nos messages","Répondez « non merci » au message reçu ou écrivez à contact@bkntech.fr. C'est gratuit, sans motif à donner, et nous ne vous écrivons plus."],
-        ["Durée","Trois ans au plus à compter de la collecte ou de votre dernier contact, puis votre fiche est effacée automatiquement. Si vous refusez nos messages, elle est effacée sous un mois : nous gardons votre adresse e-mail et votre nom de domaine pendant au moins trois ans, seulement pour ne plus vous écrire. Les e-mails échangés restent dans notre messagerie trois ans au plus."],
-        ["Destinataires","L'équipe de BKN Tech et ses prestataires techniques : OVHcloud (hébergement et messagerie), Anthropic (assistant d'intelligence artificielle Claude, qui aide à lire les pages publiques et à rédiger nos messages) et Discord (alertes internes, dont vos réponses). Anthropic et Discord sont des entreprises américaines : des données peuvent être traitées hors de l'Union européenne."],
-        ["Vos autres droits","Accès, rectification, effacement et limitation, comme indiqué à la section 6, ainsi que la réclamation auprès de la CNIL."]
+        ["Données utilisées", "Nom de l'entreprise, métier, ville, département, numéro SIREN, adresse du site, adresse e-mail professionnelle publiée, ce que nous avons constaté sur votre présence en ligne, nos messages et vos réponses."],
+        ["Source", "Des pages publiques : le site de l'entreprise, ou la page d'un annuaire, d'une mairie ou d'un salon qui la présente. Notre premier message indique le site où votre adresse est publiée. Nous n'achetons aucun fichier."],
+        ["Base légale", "Notre intérêt légitime à faire connaître nos services à des professionnels (article 6.1.f du RGPD)."],
+        ["Refuser nos messages", "Répondez « non merci » au message reçu ou écrivez à contact@bkntech.fr. C'est gratuit, sans motif à donner, et nous ne vous écrivons plus."],
+        ["Durée", "Trois ans au plus à compter de la collecte ou de votre dernier contact, puis votre fiche est effacée automatiquement. Si vous refusez nos messages, elle est effacée sous un mois : nous gardons votre adresse e-mail et votre nom de domaine pendant au moins trois ans, seulement pour ne plus vous écrire. Les e-mails échangés restent dans notre messagerie trois ans au plus."],
+        ["Destinataires", "L'équipe de BKN Tech et ses prestataires techniques : OVHcloud (hébergement et messagerie), Anthropic (assistant d'intelligence artificielle Claude, qui aide à lire les pages publiques et à rédiger nos messages) et Discord (alertes internes, dont vos réponses). Anthropic et Discord sont des entreprises américaines : des données peuvent être traitées hors de l'Union européenne."],
+        ["Vos autres droits", "Accès, rectification, effacement et limitation, comme indiqué à la section 6, ainsi que la réclamation auprès de la CNIL."]
       ],
       "sec7_title": "7. Offres et codes promotionnels",
       "sec7_body": "Selon l'offre, nous traitons : (a) si vous réclamez un code via la connexion Google, votre identifiant de compte Google, vos prénom et nom, votre adresse e-mail et la date de réservation (nous ne recevons ni votre mot de passe ni d'autres informations de votre compte) ; (b) si nous vous envoyons un code personnel, l'adresse e-mail à laquelle nous l'envoyons ; (c) quand un code est utilisé, la date d'utilisation et une référence interne (par exemple un numéro de facture). La page publique d'un code n'affiche jamais votre adresse e-mail.",

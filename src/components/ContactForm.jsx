@@ -4,33 +4,8 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import InputField from './InputField';
 import Button from './Button';
-
-/**
- * Native Browser Web Crypto SHA-256 helper
- */
-async function sha256(message) {
-  const msgBuffer = new TextEncoder().encode(message);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-/**
- * Proof of Work (PoW) local solver
- * Finds a nonce such that SHA-256(salt + nonce) starts with '000'
- */
-async function solveChallenge(salt) {
-  let nonce = 0;
-  const targetPrefix = '000'; // Complexity level 3 (fast in browser, hard for spam bots)
-  while (true) {
-    const hash = await sha256(salt + nonce);
-    if (hash.startsWith(targetPrefix)) {
-      return { nonce, hash };
-    }
-    nonce++;
-    if (nonce > 50000) return { nonce, hash };
-  }
-}
+import { useTurnstile } from '../hooks/useTurnstile';
+import { sendContact, solveChallenge } from '../utils/contactApi';
 
 /**
  * A dynamic typing effect terminal list of technologies inside the contact panel
@@ -134,7 +109,7 @@ function TerminalList() {
 
 /** `simple` (textes de /artisans) : version courte, sans terminal, sans modèles de message ni champ « sujet ». */
 export default function ContactForm({ simple = null }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   // Public business details must also work before JavaScript loads.
   const emailText = 'contact@bkntech.fr';
@@ -153,6 +128,11 @@ export default function ContactForm({ simple = null }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle, checking, sending, success, error
   const [statusMessage, setStatusMessage] = useState('');
+
+  // Contrôle anti-robot : chargé seulement quand le visiteur commence à remplir le formulaire.
+  const [touched, setTouched] = useState(false);
+  const robotHolder = useRef(null);
+  const { getToken, reset: resetRobotCheck } = useTurnstile(robotHolder, touched, i18n.language?.slice(0, 2));
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -209,45 +189,18 @@ export default function ContactForm({ simple = null }) {
     setStatusMessage(t('contact.status.solving'));
 
     try {
-      // 1. Generate local PoW challenge
-      const salt = formData.email + Date.now();
-      const powResult = await solveChallenge(salt);
-
+      const turnstile_token = await getToken();
+      const proof = await solveChallenge(formData.email);
       setStatusMessage(t('contact.status.sending'));
-
-      // 2. Send request to endpoint
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          ...formData,
-          powNonce: powResult.nonce,
-          powHash: powResult.hash,
-          powSalt: salt
-        })
-      });
-
-      if (response.ok) {
-        setStatus('success');
-        setFormData({
-          name: '',
-          email: '',
-          subject: simple?.subject || '',
-          message: '',
-          bkn_website_bot_trap: ''
-        });
-        setActiveTemplate('none');
-      } else {
-        const errorData = await response.json();
-        setStatus('error');
-        setStatusMessage(errorData.error || t('contact.status.error_send'));
-      }
+      await sendContact({ ...formData, ...proof, turnstile_token });
+      setStatus('success');
+      setTouched(false);
+      setFormData({ name: '', email: '', subject: simple?.subject || '', message: '', bkn_website_bot_trap: '' });
+      setActiveTemplate('none');
     } catch (err) {
-      console.error(err);
+      resetRobotCheck(); // un jeton ne sert qu'une fois
       setStatus('error');
-      setStatusMessage(t('contact.status.error_conn'));
+      setStatusMessage(t(`contact.errors.${err.message}`, { defaultValue: t('contact.errors.send_failed') }));
     }
   };
 
@@ -462,6 +415,7 @@ export default function ContactForm({ simple = null }) {
                   data-contact-form="true"
                   method="post"
                   onSubmit={handleSubmit}
+                  onFocus={() => setTouched(true)}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -520,11 +474,14 @@ export default function ContactForm({ simple = null }) {
 
                   {/* Error Feedback State */}
                   {status === 'error' && (
-                    <div className="flex items-center gap-3 mb-6 p-4 rounded-xl bg-red-500/5 border border-red-500/10 text-red-400 text-sm font-display font-semibold uppercase tracking-wider">
+                    <div role="alert" className="flex items-center gap-3 mb-6 p-4 rounded-xl bg-red-500/5 border border-red-500/10 text-red-400 text-sm font-display font-semibold uppercase tracking-wider">
                       <i className="fa-solid fa-circle-exclamation text-sm"></i>
                       {statusMessage}
                     </div>
                   )}
+
+                  {/* Vide le plus souvent : Cloudflare n'y montre une case que s'il a un doute. */}
+                  <div ref={robotHolder} className="w-full max-w-xs mx-auto" />
 
                   <div className="flex justify-center mt-4">
                     <Button

@@ -128,6 +128,7 @@ export default function PolitiqueConfidentialite() {
           </h2>
           <div className="text-sm font-normal text-on-surface leading-relaxed">
             {t('legal.privacy.sec5_body')}
+            <p className="mt-3">{t('legal.privacy.sec5_captcha')}</p>
             <p className="mt-3">{t('legal.privacy.sec5_logs')}</p>
           </div>
         </motion.section>

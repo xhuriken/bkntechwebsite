@@ -25,6 +25,8 @@ try {
   console.error("Impossible de charger le fichier .env dans vite.config.js :", e);
 }
 
+let contactHandler; // formulaire de contact du serveur de dev
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -94,8 +96,9 @@ export default defineConfig({
                     }
                   };
 
-                  const { default: handler } = await import('./api/contact.js');
-                  await handler(mockReq, mockRes);
+                  const { createContactHandler } = await import('./api/contact/handler.js');
+                  contactHandler ??= createContactHandler(); // une seule fois : il garde en mémoire les limites
+                  await contactHandler(mockReq, mockRes);
                 } catch (err) {
                   console.error("Erreur d'exécution de l'API locale contact :", err);
                   res.statusCode = 500;

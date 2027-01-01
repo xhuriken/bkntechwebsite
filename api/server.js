@@ -1,10 +1,10 @@
 ﻿/**
- * API Server — Express wrapper pour les handlers contact.js, posts.js, upload.js et settings.js
+ * API Server — Express wrapper pour les handlers contact/, posts.js, upload.js et settings.js
  * Expose les handlers Vercel-style sur le port 3001 pour le VPS Docker.
  */
 import express from 'express';
 import path from 'path';
-import contactHandler from './contact.js';
+import { createContactHandler } from './contact/handler.js';
 import postsHandler from './posts.js';
 import uploadHandler from './upload.js';
 import settingsHandler from './settings.js';
@@ -34,6 +34,12 @@ app.use('/admin', (err, req, res, _next) => {
   res.status(400).json({ error: 'Requête invalide.' });
 });
 
+// /contact : formulaire public, 5000 caractères de message au plus (jusqu'à 4 octets chacun) -> 32 Ko.
+app.use('/contact', express.json({ limit: '32kb' }));
+app.use('/contact', (err, req, res, _next) => {
+  res.status(err.status === 413 ? 413 : 400).json({ error: err.status === 413 ? 'too_long' : 'missing_fields' });
+});
+
 // Parse JSON and urlencoded body with 100mb limit for large video & media uploads
 app.use(express.json({ limit: '100mb' }));
 app.use(express.urlencoded({ extended: true, limit: '100mb' }));
@@ -42,9 +48,7 @@ app.use(express.urlencoded({ extended: true, limit: '100mb' }));
 app.use('/uploads', express.static(path.resolve(process.cwd(), 'public', 'uploads')));
 
 // Route : /contact (POST, OPTIONS, etc.)
-app.all('/contact', (req, res) => {
-  contactHandler(req, res);
-});
+app.all('/contact', createContactHandler());
 
 // Route : /posts (GET, POST, DELETE, OPTIONS, etc.)
 app.all('/posts', (req, res) => {

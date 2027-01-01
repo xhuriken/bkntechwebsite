@@ -39,6 +39,8 @@
       args:
         # Identifiant client Google : public (visible dans la page). Vide = offre indisponible.
         VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+        # Clé de site Turnstile : publique elle aussi. Vide = contrôle anti-robot désactivé.
+        VITE_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
     container_name: bkntech-frontend
     restart: unless-stopped
     depends_on:

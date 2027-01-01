@@ -69,7 +69,13 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           PROMO_API_KEY_HASH: ${{ secrets.PROMO_API_KEY_HASH }}
           POSTS_API_KEY_HASH: ${{ secrets.POSTS_API_KEY_HASH }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: |
+          # Une seule des deux clés Turnstile = oubli : on s'arrête avant de toucher au site.
+          if [ -n "$TURNSTILE_SECRET_KEY" ] && [ -z "$TURNSTILE_SITE_KEY" ] || [ -z "$TURNSTILE_SECRET_KEY" ] && [ -n "$TURNSTILE_SITE_KEY" ]; then
+            echo "::error::Turnstile : il faut TURNSTILE_SECRET_KEY (secret) ET TURNSTILE_SITE_KEY (variable)"; exit 1
+          fi
           VPS_HOST="${VPS_HOST:-151.80.147.208}"
           VPS_PORT="${VPS_PORT:-22}"
           VPS_USER="ubuntu"
@@ -88,6 +94,8 @@ jobs:
             echo "GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID"
             echo "PROMO_API_KEY_HASH=$PROMO_API_KEY_HASH"
             echo "POSTS_API_KEY_HASH=$POSTS_API_KEY_HASH"
+            echo "TURNSTILE_SECRET_KEY=$TURNSTILE_SECRET_KEY"
+            echo "TURNSTILE_SITE_KEY=$TURNSTILE_SITE_KEY"
           } > /tmp/bkntech.env
 
           # 2. Transférer vers .env et .env.production sur le VPS
