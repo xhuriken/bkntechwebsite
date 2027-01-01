@@ -179,8 +179,6 @@ SMTP_USER=contact@bkntech.fr
 SMTP_PASS={SMTP_PASS}
 SMTP_TO=contact@bkntech.fr
 ADMIN_PASSWORD_HASH={ADMIN_PASSWORD_HASH}
-TURNSTILE_SECRET_KEY={env_vars.get("TURNSTILE_SECRET_KEY", "")}
-TURNSTILE_SITE_KEY={env_vars.get("TURNSTILE_SITE_KEY", "")}
 """
 run_ssh(ssh, f"cat > {REMOTE_PATH}/.env.production << 'ENVEOF'\n{env_prod_content}\nENVEOF")
 ok(".env.production créé")

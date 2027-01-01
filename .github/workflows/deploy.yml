@@ -73,7 +73,7 @@ jobs:
           TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: |
           # Une seule des deux clés Turnstile = oubli : on s'arrête avant de toucher au site.
-          if [ -n "$TURNSTILE_SECRET_KEY" ] && [ -z "$TURNSTILE_SITE_KEY" ] || [ -z "$TURNSTILE_SECRET_KEY" ] && [ -n "$TURNSTILE_SITE_KEY" ]; then
+          if [ "${TURNSTILE_SECRET_KEY:+oui}" != "${TURNSTILE_SITE_KEY:+oui}" ]; then
             echo "::error::Turnstile : il faut TURNSTILE_SECRET_KEY (secret) ET TURNSTILE_SITE_KEY (variable)"; exit 1
           fi
           VPS_HOST="${VPS_HOST:-151.80.147.208}"

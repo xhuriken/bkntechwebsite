@@ -35,7 +35,7 @@ app.use('/admin', (err, req, res, _next) => {
 });
 
 // /contact : formulaire public, 5000 caractères de message au plus (jusqu'à 4 octets chacun) -> 32 Ko.
-app.use('/contact', express.json({ limit: '32kb' }));
+app.use('/contact', express.json({ limit: '32kb' }), express.urlencoded({ extended: false, limit: '32kb' }));
 app.use('/contact', (err, req, res, _next) => {
   res.status(err.status === 413 ? 413 : 400).json({ error: err.status === 413 ? 'too_long' : 'missing_fields' });
 });
